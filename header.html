@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header with Slider</title>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="./assets/output.css">
+</head>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-[#33b86c] shadow-md">
+        <div class="container mx-auto flex items-center justify-between p-4 relative">
+            <!-- Hamburger Icon (Small Screens) -->
+            <div class="md:hidden flex items-center absolute left-4 z-20" id="hamburger-icon">
+                <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </div>
+        
+            <!-- Logo (Centered on Small Screens) -->
+            <div class="text-2xl font-bold text-gray-800 flex-1 text-center">
+                <a href="#"><img src="logo.png" class="h-12 mx-auto"></a>
+            </div>
+        
+            <!-- Search Bar for Medium Screens and Above -->
+            <div class="hidden md:flex items-center flex-1 justify-center">
+                <input type="text" placeholder="Search..." 
+                       class="w-96 px-4 py-2 border rounded-full focus:ring focus:ring-blue-300" />
+            </div>
+        
+            <!-- Search Icon for Small Screens -->
+            <div class="md:hidden flex items-center pr-3 z-20">
+                <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 16h4M9 12h6m-3 3v4m-3 0V9m0 0L3 12m6 3l3-3m3 0h4M14 3h4m-4 0H3"></path>
+                </svg>
+            </div>
+        
+            <!-- Navigation Menu (Desktop) -->
+            <nav class="hidden md:block" id="nav-menu">
+                <ul class="flex space-x-6 text-gray-700">
+                    <li><a href="#" class="hover:text-blue-500">Home</a></li>
+                    <li><a href="#" class="hover:text-blue-500">About</a></li>
+                    <li><a href="#" class="hover:text-blue-500">Contact</a></li>
+                </ul>
+            </nav>
+        
+            <!-- Sliding Dropdown Menu (Mobile) -->
+            <nav class="md:hidden absolute top-16 rounded   left-4 w-48 bg-white shadow-lg p-4 hidden z-30 transition-transform transform -translate-y-full" id="dropdown-menu">
+                <ul class="space-y-4 text-gray-700">
+                    <li><a href="#" class="block hover:text-blue-500">Home</a></li>
+                    <li><a href="#" class="block hover:text-blue-500">About</a></li>
+                    <li><a href="#" class="block hover:text-blue-500">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+     
+        
+        
+        <!-- Tailwind and JavaScript for the Menu Toggle -->
+       
+        <script src="https://cdn.tailwindcss.com"></script>
+    </header>

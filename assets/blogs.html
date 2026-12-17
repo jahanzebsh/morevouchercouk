@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header with Slider</title>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./home.css">
+</head>
+</head>
+<body>
+
+    
+    <div class="container mx-auto px-4 py-10">
+        <!-- Banner Section -->
+     <!-- Banner Section -->
+<div class="relative w-full h-60 md:h-80 bg-[#33b86c] flex items-center rounded-xl overflow-hidden">
+    <div class="w-1/2 px-6 md:px-12 text-white">
+        <h1 class="text-3xl md:text-4xl font-bold">
+            <a href="/blog" class="hover:underline">Latest Blog Posts</a>
+        </h1>
+        <p class="mt-2 text-lg">
+            <a href="/blog" class="hover:underline">Stay updated with the best deals & shopping tips!</a>
+        </p>
+    </div>
+    <div class="w-1/2 h-full">
+        <a href="/blog">
+            <img src="banner-image.jpg" alt="Blog Banner" class="w-full h-full object-cover">
+        </a>
+    </div>
+</div>
+
+    
+        <!-- Blog Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+            <!-- Blog Card -->
+            @foreach($recommended_posts as $blog_p)
+             <div class="bg-white shadow-lg rounded-xl overflow-hidden hover:shadow-xl transition">
+                <a href="{{env('APP_URL').$blog_p->category_slug.'/'.$blog_p->slug }}" class="block">
+                    <img src="{{ env('APP_MEDIA').$blog_p->image_url }}"  alt="Blog Post" class="w-full h-52 object-cover">
+                    <div class="p-4">
+                        <h2 class="text-lg font-semibold text-gray-800">{!! get_clean_utf8($blog_p->post_title) !!}</h2>
+                    </div>
+                </a>
+            </div>
+            @endforeach
+           
+            
+        </div>
+    </div>

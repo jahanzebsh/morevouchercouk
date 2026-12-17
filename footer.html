@@ -1,0 +1,99 @@
+
+
+    <footer class="bg-[#383838] text-white py-8">
+        <div class="container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            
+            <!-- Trending Stores Column -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-[#33b86c]">Trending Stores</h3>
+                <ul>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 1</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 2</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 3</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 4</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 5</a></li>
+                </ul>
+            </div>
+    
+            <!-- General Pages Column -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-[#33b86c]">General Pages</h3>
+                <ul>
+                    <li><a href="#" class="hover:text-[#33b86c]">About Us</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">FAQ</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Contact</a></li>
+                </ul>
+            </div>
+    
+            <!-- Social Column -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-[#33b86c]">Social</h3>
+                <ul>
+                    <li><a href="#" class="hover:text-[#33b86c]">Facebook</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Twitter</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Instagram</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">LinkedIn</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">YouTube</a></li>
+                </ul>
+            </div>
+    
+            <!-- Fourth Column (Contact Us, or About Us) -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-[#33b86c]">Contact Us</h3>
+                <p class="mb-2">1234 Street Name</p>
+                <p class="mb-2">City, Country</p>
+                <p class="mb-2">Phone: (123) 456-7890</p>
+                <p class="mb-2">Email: info@example.com</p>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <!-- Swiper.js Script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper('.swiper-container', {
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+    </script>
+      <!-- Tailwind and JavaScript for the Sliding Menu Toggle -->
+      <script>
+        // Get the hamburger icon and the dropdown menu
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+    const dropdownMenu = document.getElementById('dropdown-menu');
+    
+    // Toggle the visibility of the dropdown menu on hamburger icon click
+    hamburgerIcon.addEventListener('click', (event) => {
+        event.stopPropagation(); // Prevent the click from propagating to the document
+        dropdownMenu.classList.toggle('hidden');
+        dropdownMenu.classList.toggle('-translate-y-full');  // Slide the menu down
+    });
+
+    // Close the menu when clicking outside of the dropdown or hamburger icon
+    document.addEventListener('click', (event) => {
+        if (!hamburgerIcon.contains(event.target) && !dropdownMenu.contains(event.target)) {
+            dropdownMenu.classList.add('hidden');
+            dropdownMenu.classList.add('-translate-y-full');  // Slide the menu up when clicked outside
+        }
+    });
+    </script>
+    
+    
+    <!-- Tailwind and JavaScript for the Sliding Menu Toggle -->
+ 
+</body>
+</html>

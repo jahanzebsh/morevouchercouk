@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header with Slider</title>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./home.css">
+</head>
+</head>
+<body>
+    <div class="w-full flex justify-center">
+        <div class="bg-blue-400 rounded-3xl shadow-lg  w-full max-w-90">
+            <!-- Three Items in a Single Row -->
+            <div class="grid  grid-cols-1 sm:grid-cols-3 gap-6">
+                <!-- Item 1 - Left Aligned -->
+                <div class="flex items-center justify-start p-4 rounded-2xl ">
+                    <img src="https://via.placeholder.com/80" alt="Deal 1" class="w-16 h-16 rounded-full border-2 border-gray-400">
+                    <p class="ml-4 text-gray-800 font-semibold">Special Offer</p>
+                </div>
+                <!-- Item 2 - Centered -->
+                <div class="flex items-center justify-center p-4 rounded-2xl ">
+                    <img src="https://via.placeholder.com/80" alt="Deal 2" class="w-16 h-16 rounded-full border-2 border-gray-400">
+                    <p class="ml-4 text-gray-800 font-semibold">Limited Time</p>
+                </div>
+                <!-- Item 3 - Right Aligned -->
+                <div class="flex items-center justify-end p-4 rounded-2xl ">
+                    <img src="https://via.placeholder.com/80" alt="Deal 3" class="w-16 h-16 rounded-full border-2 border-gray-400">
+                    <p class="ml-4 text-gray-800 font-semibold">Exclusive Deal</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <div class="container mx-auto px-4 py-10">
+
+
+        
+<!-- Overlay -->
+<div id="coupon-modal" class="z-50 fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center hidden">
+    <div class="relative bg-white p-6 rounded-xl shadow-lg max-w-md w-full text-center">
+        <!-- Close Button -->
+        <button onclick="closeModal()" class="absolute top-3 right-3 text-gray-600 hover:text-gray-800 cursor-pointer">
+            ✖
+        </button>
+
+        <!-- Coupon Code Modal Content -->
+        <div id="coupon-content">
+            <!-- Centered Image -->
+            <div class="flex justify-center">
+                <img class="w-24 h-24 object-contain rounded-md" 
+                     src="https://testsite.the-discountcodes.co.uk/imagpath/im_morevoucher/67979b8205cc7_gardena.png" 
+                     alt="Coupon">
+            </div>
+
+            <!-- Coupon Title -->
+            <h2 class="text-xl font-semibold text-gray-800 mt-4">🔥 Get 50% OFF Now!</h2>
+           <!-- Coupon Code -->
+<div class="bg-gray-100 py-3 px-4 text-black rounded-md text-lg font-semibold tracking-wide select-all border border-gray-300 cursor-pointer" 
+id="coupon-code-container">
+<span id="coupon-code">SAVE50</span>
+</div>
+<p class="mt-2 text-green-600 hidden" id="copy-success">✅ Copied to clipboard!</p>
+<p class="mt-3 text-gray-600">Copy the code and use it at checkout!</p>
+
+
+        </div>
+
+        <!-- Deal Modal -->
+        <div id="deal-content" class="text-center hidden">
+            <h2 class="text-xl font-semibold text-gray-800 mb-2">🚀 30% Off on Electronics!</h2>
+            <p class="text-lg font-semibold text-green-600">No Code Required!</p>
+            <a href="#" class="mt-3 block bg-[#33b86c] text-white font-semibold py-2 px-6 rounded-full hover:bg-green-700 transition">
+                Shop Now
+            </a>
+        </div>
+
+        <!-- Email Subscription -->
+        <div class="mt-4 text-center">
+            <p class="text-gray-600">Get more deals in your inbox</p>
+            <input type="email" placeholder="Enter your email" class="mt-2 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-green-500">
+            <button class="mt-2 w-full bg-[#33b86c] text-white font-semibold py-2 rounded-lg hover:bg-green-700 transition">Subscribe</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openModal(type) {
+        document.getElementById("coupon-modal").classList.remove("hidden");
+
+        if (type === "coupon") {
+            document.getElementById("coupon-content").classList.remove("hidden");
+            document.getElementById("deal-content").classList.add("hidden");
+        } else {
+            document.getElementById("deal-content").classList.remove("hidden");
+            document.getElementById("coupon-content").classList.add("hidden");
+        }
+    }
+
+    function closeModal() {
+        document.getElementById("coupon-modal").classList.add("hidden");
+    }
+
+    // Close modal when clicking outside
+    document.getElementById("coupon-modal").addEventListener("click", function (e) {
+        if (e.target === this) closeModal();
+    });
+
+
+    document.addEventListener("DOMContentLoaded", function() {
+   const couponContainer = document.getElementById("coupon-code-container");
+   const couponCode = document.getElementById("coupon-code");
+   const successMessage = document.getElementById("copy-success");
+
+   couponContainer.addEventListener("click", function() {
+       const textArea = document.createElement("textarea");
+       textArea.value = couponCode.innerText;
+       document.body.appendChild(textArea);
+       textArea.select();
+       document.execCommand("copy");
+       document.body.removeChild(textArea);
+
+       // Show success message
+       successMessage.classList.remove("hidden");
+
+       // Hide message after 2 seconds
+       setTimeout(() => {
+           successMessage.classList.add("hidden");
+       }, 2000);
+   });
+});
+</script>

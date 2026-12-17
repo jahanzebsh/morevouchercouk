@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header with Slider</title>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="./home.css">
+</head>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-[#33b86c] shadow-md">
+	<!-- Top Banner -->
+<div
+  class="fixed top-0 left-0 w-full z-50 bg-black text-white text-sm h-10 flex items-center justify-center overflow-hidden"
+  data-type="holiday"
+>
+  <div class="relative w-full max-w-screen-sm flex items-center justify-center overflow-hidden">
+    <!-- Sliding track -->
+    <div class="flex animate-[slideText_8s_ease-in-out_infinite]">
+      <div class="flex-shrink-0 w-full text-center whitespace-nowrap">
+        🎁 Black Friday Deals — <span class="font-semibold text-yellow-400">Shop here</span>
+      </div>
+      <div class="flex-shrink-0 w-full text-center whitespace-nowrap">
+        ⚡ Cyber Monday Deals — <span class="font-semibold text-yellow-400">Save now</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes slideText {
+    0%, 40% {
+      transform: translateX(0%);
+    }
+    50%, 90% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+</style>
+
+        <div class="container mx-auto flex items-center justify-between p-4 relative">
+            <!-- Hamburger Icon (Small Screens) -->
+            <div class="md:hidden flex items-center absolute left-4 z-20" id="hamburger-icon">
+                <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </div>
+        
+            <!-- Logo (Centered on Small Screens) -->
+            <div class="text-2xl font-bold text-gray-800 flex-1 text-center">
+                <a href="#"><img src="logo.png" class="h-12 mx-auto"></a>
+            </div>
+        
+            <!-- Search Bar for Medium Screens and Above -->
+            <div class="hidden md:flex items-center flex-1 justify-center relative">
+                <input type="text" id="searchInput" placeholder="{{ __('message.search') }}" 
+                       class="w-96 px-4 py-2 border rounded-full focus:ring focus:ring-blue-300" />
+                <div id="searchResults" class="absolute top-full top-3 left-0 w-96 bg-white border rounded-md shadow-lg hidden">
+                    <a href="https://testsite.the-discountcodes.co.uk//other-stories-discount-code" class="block px-4 py-2 hover:bg-gray-100 text-gray-700">&amp; Other Stories Discount Code</a>
+                    <a href="https://testsite.the-discountcodes.co.uk//other-stories-discount-code" class="block px-4 py-2 hover:bg-gray-100 text-gray-700">&amp; Other Stories Discount Code</a>
+                    <a href="https://testsite.the-discountcodes.co.uk//other-stories-discount-code" class="block px-4 py-2 hover:bg-gray-100 text-gray-700">&amp; Other Stories Discount Code</a>
+                </div>
+            </div>
+        
+            <!-- Search Icon for Small Screens -->
+            <div class="md:hidden flex items-center pr-3 z-20">
+                <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 16h4M9 12h6m-3 3v4m-3 0V9m0 0L3 12m6 3l3-3m3 0h4M14 3h4m-4 0H3"></path>
+                </svg>
+            </div>
+        
+            <!-- Navigation Menu (Desktop) -->
+            <nav class="hidden md:flex space-x-4" id="nav-menu">
+                <ul class="flex space-x-4">
+                    <li><a href="#" class="px-4 py-2 font-semibold bg-white-500 text-white rounded-full shadow-md hover:bg-black transition duration-300">Home</a></li>
+                    <li><a href="#" class="px-4 py-2 font-semibold bg-whtie-500 text-white rounded-full shadow-md hover:bg-black transition duration-300">About</a></li>
+                    <li><a href="#" class="px-4 py-2 font-semibold bg-white-500 text-white rounded-full shadow-md hover:bg-black transition duration-300">Contact</a></li>
+                </ul>
+            </nav>
+        
+            <!-- Sliding Dropdown Menu (Mobile) -->
+            <nav class="md:hidden absolute top-16 rounded   left-4 w-48 bg-white shadow-lg p-4 hidden z-30 transition-transform transform -translate-y-full" id="dropdown-menu">
+                <ul class="space-y-4 text-gray-700">
+                    <li><a href="#" class="block hover:text-blue-500">Home</a></li>
+                    <li><a href="#" class="block hover:text-blue-500">About</a></li>
+                    <li><a href="#" class="block hover:text-blue-500">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+     
+        
+        
+        <!-- Tailwind and JavaScript for the Menu Toggle -->
+       
+        <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    </header>
+
+    
+    <div class="container mx-auto p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Coupons Section -->
+        <div class="md:col-span-2 space-y-6 bg-gray-100 p-4 rounded-lg">
+
+            <!-- Breadcrumb -->
+<div class="hidden md:flex bg-white p-3 rounded-md">
+    <nav class="flex items-center space-x-2 text-gray-600 text-sm">
+        <a href="#" class="hover:text-[#33b86c]">Home</a>
+        <span>/</span>
+        <a href="#" class="hover:text-[#33b86c]">Stores</a>
+        <span>/</span>
+        <span class="text-gray-800 font-semibold">Store Name</span>
+    </nav>
+</div>
+
+<!-- Store Image -->
+<div class="flex justify-center mt-4">
+    <img src="store-logo.png" alt="Store Logo" class="w-32 h-32 object-contain">
+</div>
+<h1 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800">
+    Store Coupons</h1>
+           
+            <div class="flex flex-wrap justify-center md:justify-start gap-3 bg-gray-100 p-3 rounded-md mt-6">
+    <button class="px-6 py-2 bg-[#33b86c] text-white font-semibold rounded-full border-2 border-[#33b86c] hover:bg-green-700 transition">All</button>
+    <button class="px-6 py-2 bg-white text-gray-700 font-semibold rounded-full border-2 border-gray-300 hover:border-[#33b86c] hover:text-[#33b86c] transition">Coupons</button>
+    <button class="px-6 py-2 bg-white text-gray-700 font-semibold rounded-full border-2 border-gray-300 hover:border-[#33b86c] hover:text-[#33b86c] transition">Deals</button>
+    <button class="px-6 py-2 bg-white text-gray-700 font-semibold rounded-full border-2 border-gray-300 hover:border-[#33b86c] hover:text-[#33b86c] transition">Free Shipping</button>
+</div>
+            <!-- Single Coupon -->
+            <div class="flex flex-col md:flex-row items-center bg-white shadow-lg rounded-xl p-4 border hover:shadow-xl transition duration-300">
+                <!-- Coupon Image -->
+                <div class="flex flex-col items-center">
+                    <img src="coupon-image.jpg" alt="Coupon" class="w-24 h-24 object-cover rounded-md md:w-32 md:h-32">
+                    <div class="mt-2 text-sm font-semibold text-gray-800 text-center">50% OFF</div>
+                </div>
+                <!-- Coupon Content -->
+                <div class="flex-1 px-4 max-[650px]:text-center">
+				
+			<span class="bg-red-600 text-white px-4 py-1 rounded-full text-md m-2 inline-block">
+    Black Friday
+  </span>
+                    <h2 class=" mt-2 text-lg font-semibold text-left max-[650px]:text-center max-[650px]:py-1  text-gray-800 hover:text-blue-600 cursor-pointer transition duration-200">Exclusive 20% Off on Electronics</h2>
+                    
+                    <!-- Labels -->
+                    <div class="flex items-center space-x-2 text-sm text-gray-500 mt-2">
+                        <span class="bg-yellow-200 text-yellow-800 px-2 py-1 rounded-full">⚡ Expires Soon</span>
+                        <span class="bg-green-200 text-green-800 px-2 py-1 rounded-full">✅ Verified</span>
+                        <span class="bg-blue-200 text-blue-800 px-2 py-1 rounded-full">💎 Sponsored</span>
+                    </div>
+                    
+                    <!-- Terms & Conditions Toggle -->
+                    <button class="mt-2 text-blue-500 text-sm flex items-center toggle-terms hover:underline">
+                        📜 Terms & Conditions <span class="ml-1">&#9660;</span>
+                    </button>
+                    <p class="hidden mt-2 text-gray-600 text-sm terms-content">
+                        Terms and conditions apply. Offer valid until the end of the month.
+                    </p>
+                </div>
+    
+                <!-- Get Code Button -->
+                <button class="relative bg-[#33b86c] text-white text-lg font-bold px-10 py-4 rounded-full border-2 border-white hover:bg-green-700 transition duration-300">
+                    Get Code
+                    <span class="absolute inset-0 border-2 border-dotted border-white rounded-full transition duration-300 hover:border-[#fff7]"></span>
+                </button>
+                
+                
+            </div>
+    
+            <!-- More Coupons Can Be Added Here -->
+
+            <div class="mt-8 bg-white shadow-md rounded-lg overflow-hidden">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="bg-[#33b86c] text-white text-left">
+                            <th class="p-4 text-lg">Best Offers</th>
+                            <th class="p-4 text-lg">Last Checked</th>
+                            <th class="p-4 text-lg">Code</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b hover:bg-gray-100">
+                            <td class="p-4">Up to 20% Off With Minimum Spend</td>
+                            <td class="p-4">07-Feb-2025</td>
+                            <td class="p-4 font-bold text-[#33b86c]">*******</td>
+                        </tr>
+                        <tr class="border-b hover:bg-gray-100">
+                            <td class="p-4">20% Off With Aeropostale Email Sign Up</td>
+                            <td class="p-4">07-Feb-2025</td>
+                            <td class="p-4 font-bold text-[#33b86c]">*******</td>
+                        </tr>
+                        <tr class="border-b hover:bg-gray-100">
+                            <td class="p-4">Up to 70% Off Sitewide</td>
+                            <td class="p-4">07-Feb-2025</td>
+                            <td class="p-4 font-bold text-[#33b86c]">*******</td>
+                        </tr>
+                        <tr class="border-b hover:bg-gray-100">
+                            <td class="p-4">Free Shipping on $50+ Or When You Buy Jeans</td>
+                            <td class="p-4">07-Feb-2025</td>
+                            <td class="p-4 font-bold text-[#33b86c]">*******</td>
+                        </tr>
+                        <tr class="hover:bg-gray-100">
+                            <td class="p-4">15% Off Your Purchase $75+ & Dresses For $16+</td>
+                            <td class="p-4">07-Feb-2025</td>
+                            <td class="p-4 font-bold text-[#33b86c]">*******</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+
+
+            <!-- Store Content Section -->
+<div class="bg-white shadow-lg rounded-xl p-6">
+    <h2 class="text-2xl font-semibold text-gray-800">📢 About Store</h2>
+    <p class="mt-3 text-gray-700 leading-relaxed">
+        This store offers amazing deals and discounts on various products. Find the best coupons and promotions to save more on your purchases. Whether it's fashion, electronics, or home essentials, enjoy incredible savings here!
+    </p>
+</div>
+
+<!-- FAQs Section -->
+<div class="bg-white shadow-lg rounded-xl p-6 mt-6">
+    <h2 class="text-2xl font-semibold text-gray-800">❓ Frequently Asked Questions</h2>
+    <div class="mt-4 space-y-3">
+        <div class="border-b pb-2">
+            <button class="w-full text-left text-lg font-medium text-gray-800 flex justify-between items-center faq-toggle">
+                How can I use a coupon? 
+                <span class="text-[#33b86c]">▼</span>
+            </button>
+            <p class="mt-2 hidden text-gray-700 faq-content">To use a coupon, click on 'Get Code', copy it, and apply it at checkout.</p>
+        </div>
+        <div class="border-b pb-2">
+            <button class="w-full text-left text-lg font-medium text-gray-800 flex justify-between items-center faq-toggle">
+                Are the offers verified? 
+                <span class="text-[#33b86c]">▼</span>
+            </button>
+            <p class="mt-2 hidden text-gray-700 faq-content">Yes, all coupons and deals are regularly verified for accuracy.</p>
+        </div>
+        <div class="border-b pb-2">
+            <button class="w-full text-left text-lg font-medium text-gray-800 flex justify-between items-center faq-toggle">
+                How often are new coupons added? 
+                <span class="text-[#33b86c]">▼</span>
+            </button>
+            <p class="mt-2 hidden text-gray-700 faq-content">New coupons are added daily to ensure you get the latest discounts.</p>
+        </div>
+    </div>
+</div>
+
+<!-- FAQ Toggle Script -->
+<script>
+    document.querySelectorAll('.faq-toggle').forEach(button => {
+        button.addEventListener('click', () => {
+            const content = button.nextElementSibling;
+            content.classList.toggle('hidden');
+        });
+    });
+</script>
+
+
+        </div>
+    
+        <!-- Sidebar -->
+        <div class="md:col-span-1 space-y-6">
+
+
+            <div class="bg-white p-4 shadow-md rounded-lg flex justify-center items-center">
+                <img src="https://testsite.the-discountcodes.co.uk/imagpath/im_morevoucher/654a0377e7564_other-stories.png" alt="Store Logo" class="w-full max-w-64 object-contain">
+            </div>
+
+            <div class="bg-white shadow-lg rounded-xl p-4">
+                <h2 class="text-xl font-semibold text-gray-800">🏪 Store Overview</h2>
+                <div class="mt-3 space-y-3">
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-gray-700 font-medium">Total Views:</p>
+                        <p class="text-2xl font-bold text-[#33b86c]">12,345</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-gray-700 font-medium">Total Offers:</p>
+                        <p class="text-2xl font-bold text-[#33b86c]">57</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-gray-700 font-medium">Store Description:</p>
+                        <p class="text-sm text-gray-600">Find the best deals and offers at this store. Save big with exclusive discounts!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white shadow-lg rounded-xl p-4">
+                <h2 class="text-xl font-semibold text-gray-800">🔥 Today's Active Offers</h2>
+                <div class="mt-3 space-y-3">
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-gray-700 font-medium">Total Coupons:</p>
+                        <p class="text-2xl font-bold text-[#33b86c]">24</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-gray-700 font-medium">Total Deals:</p>
+                        <p class="text-2xl font-bold text-[#33b86c]">18</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-gray-700 font-medium">Total Free Shipping:</p>
+                        <p class="text-2xl font-bold text-[#33b86c]">5</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-gray-700 font-medium">Biggest Savings:</p>
+                        <p class="text-2xl font-bold text-[#33b86c]">Up to 70% Off</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-gray-700 font-medium">Average Savings:</p>
+                        <p class="text-2xl font-bold text-[#33b86c]">$25</p>
+                    </div>
+                    <div class="bg-gray-100 p-4 rounded-lg">
+                        <p class="text-gray-700 font-medium">Shoppers Voted:</p>
+                        <p class="text-2xl font-bold text-[#33b86c]">92% Success Rate</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Top Stores Widget -->
+            <div class="bg-white shadow-lg rounded-xl p-4">
+                <h2 class="text-xl font-semibold text-gray-800">🏪 Top Stores</h2>
+                <ul class="mt-3 space-y-2">
+                    <li><a href="#" class="block bg-gray-100 px-4 py-2 rounded-lg hover:bg-blue-100 transition">🛒 Store 1</a></li>
+                    <li><a href="#" class="block bg-gray-100 px-4 py-2 rounded-lg hover:bg-blue-100 transition">🛍️ Store 2</a></li>
+                    <li><a href="#" class="block bg-gray-100 px-4 py-2 rounded-lg hover:bg-blue-100 transition">🛒 Store 3</a></li>
+                </ul>
+            </div>
+    
+            <!-- Top Categories Widget -->
+            <div class="bg-white shadow-lg rounded-xl p-4">
+                <h2 class="text-xl font-semibold text-gray-800">📌 Top Categories</h2>
+                <ul class="mt-3 space-y-2">
+                    <li><a href="#" class="block bg-gray-100 px-4 py-2 rounded-lg hover:bg-green-100 transition">💻 Electronics</a></li>
+                    <li><a href="#" class="block bg-gray-100 px-4 py-2 rounded-lg hover:bg-green-100 transition">👕 Fashion</a></li>
+                    <li><a href="#" class="block bg-gray-100 px-4 py-2 rounded-lg hover:bg-green-100 transition">🏠 Home & Living</a></li>
+                </ul>
+            </div>
+
+            <div class="bg-white shadow-lg rounded-xl p-4">
+                <h2 class="text-xl font-semibold text-gray-800">Related Blogs</h2>
+                <ul class="mt-3 space-y-4">
+                    <li>
+                        <a href="#" class="block rounded-lg overflow-hidden hover:shadow-lg transition">
+                            <img src="blog-image-1.jpg" alt="Blog 1" class="w-full h-40 object-cover">
+                            <h3 class="text-lg font-semibold text-gray-900 p-3">How to Save Big with Coupons</h3>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="block rounded-lg overflow-hidden hover:shadow-lg transition">
+                            <img src="blog-image-2.jpg" alt="Blog 2" class="w-full h-40 object-cover">
+                            <h3 class="text-lg font-semibold text-gray-900 p-3">Best Deals for This Season</h3>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="block rounded-lg overflow-hidden hover:shadow-lg transition">
+                            <img src="blog-image-3.jpg" alt="Blog 3" class="w-full h-40 object-cover">
+                            <h3 class="text-lg font-semibold text-gray-900 p-3">Smart Shopping Hacks</h3>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            
+
+
+
+
+
+        </div>
+    </div>
+    
+    <!-- JavaScript for Terms Dropdown -->
+    <script>
+        document.querySelectorAll('.toggle-terms').forEach(button => {
+            button.addEventListener('click', () => {
+                const termsContent = button.nextElementSibling;
+                termsContent.classList.toggle('hidden');
+            });
+        });
+    </script>
+    
+    <footer class="bg-[#383838] text-white py-8">
+        <div class="container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            
+            <!-- Trending Stores Column -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-[#33b86c]">Trending Stores</h3>
+                <ul>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 1</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 2</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 3</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 4</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 5</a></li>
+                </ul>
+            </div>
+    
+            <!-- General Pages Column -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-[#33b86c]">General Pages</h3>
+                <ul>
+                    <li><a href="#" class="hover:text-[#33b86c]">About Us</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">FAQ</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Contact</a></li>
+                </ul>
+            </div>
+    
+            <!-- Social Column -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-[#33b86c]">Social</h3>
+                <ul>
+                    <li><a href="#" class="hover:text-[#33b86c]">Facebook</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Twitter</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Instagram</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">LinkedIn</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">YouTube</a></li>
+                </ul>
+            </div>
+    
+            <!-- Fourth Column (Contact Us, or About Us) -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-[#33b86c]">Contact Us</h3>
+                <p class="mb-2">1234 Street Name</p>
+                <p class="mb-2">City, Country</p>
+                <p class="mb-2">Phone: (123) 456-7890</p>
+                <p class="mb-2">Email: info@example.com</p>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <!-- Swiper.js Script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper('.swiper-container', {
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+    </script>
+      <!-- Tailwind and JavaScript for the Sliding Menu Toggle -->
+      <script>
+        // Get the hamburger icon and the dropdown menu
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+    const dropdownMenu = document.getElementById('dropdown-menu');
+    
+    // Toggle the visibility of the dropdown menu on hamburger icon click
+    hamburgerIcon.addEventListener('click', (event) => {
+        event.stopPropagation(); // Prevent the click from propagating to the document
+        dropdownMenu.classList.toggle('hidden');
+        dropdownMenu.classList.toggle('-translate-y-full');  // Slide the menu down
+    });
+
+    // Close the menu when clicking outside of the dropdown or hamburger icon
+    document.addEventListener('click', (event) => {
+        if (!hamburgerIcon.contains(event.target) && !dropdownMenu.contains(event.target)) {
+            dropdownMenu.classList.add('hidden');
+            dropdownMenu.classList.add('-translate-y-full');  // Slide the menu up when clicked outside
+        }
+    });
+    </script>
+    
+    
+    <!-- Tailwind and JavaScript for the Sliding Menu Toggle -->
+ 
+</body>
+</html>

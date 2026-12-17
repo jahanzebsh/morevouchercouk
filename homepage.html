@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header with Slider</title>
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+    <link rel="stylesheet" href="./assets/home.css">
+</head>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-[#33b86c] shadow-md">
+        <div class="container mx-auto flex items-center justify-between p-4 relative">
+            <!-- Hamburger Icon (Small Screens) -->
+            <div class="md:hidden flex items-center absolute left-4 z-20" id="hamburger-icon">
+                <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </div>
+        
+            <!-- Logo (Centered on Small Screens) -->
+            <div class="text-2xl font-bold text-gray-800 flex-1 text-center">
+                <a href="#"><img src="logo.png" class="h-12 mx-auto"></a>
+            </div>
+        
+            <!-- Search Bar for Medium Screens and Above -->
+            <div class="hidden md:flex items-center flex-1 justify-center">
+                <input type="text" placeholder="Search..." 
+                       class="w-96 px-4 py-2 border rounded-full focus:ring focus:ring-blue-300" />
+            </div>
+        
+            <!-- Search Icon for Small Screens -->
+            <div class="md:hidden flex items-center pr-3 z-20">
+                <svg class="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 16h4M9 12h6m-3 3v4m-3 0V9m0 0L3 12m6 3l3-3m3 0h4M14 3h4m-4 0H3"></path>
+                </svg>
+            </div>
+        
+            <!-- Navigation Menu (Desktop) -->
+            <nav class="hidden md:flex space-x-4" id="nav-menu">
+                <ul class="flex space-x-4">
+                    <li><a href="#" class="px-4 py-2 bg-white-500 text-white rounded-full shadow-md hover:bg-black transition duration-300">Home</a></li>
+                    <li><a href="#" class="px-4 py-2 bg-whtie-500 text-white rounded-full shadow-md hover:bg-black transition duration-300">About</a></li>
+                    <li><a href="#" class="px-4 py-2 bg-white-500 text-white rounded-full shadow-md hover:bg-black transition duration-300">Contact</a></li>
+                </ul>
+            </nav>
+        
+            <!-- Sliding Dropdown Menu (Mobile) -->
+            <nav class="md:hidden absolute top-16 rounded   left-4 w-48 bg-white shadow-lg p-4 hidden z-30 transition-transform transform -translate-y-full" id="dropdown-menu">
+                <ul class="space-y-4 text-gray-700">
+                    <li><a href="#" class="block hover:text-blue-500">Home</a></li>
+                    <li><a href="#" class="block hover:text-blue-500">About</a></li>
+                    <li><a href="#" class="block hover:text-blue-500">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+     
+        
+        
+        <!-- Tailwind and JavaScript for the Menu Toggle -->
+       
+        <script src="https://cdn.tailwindcss.com"></script>
+    </header>
+
+    <!-- Slider Section -->
+    <div class="swiper-container w-full  h-[200px] sm:h-[300px] md:h-[380px] overflow-hidden">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <img src="slider1.png" class="w-full h-full object-cover aspect-[16/9]" alt="Slide 1">
+            </div>
+            <div class="swiper-slide">
+                <img src="slider2.png" class="w-full h-full object-cover aspect-[16/9]" alt="Slide 2">
+            </div>
+            <div class="swiper-slide">
+                <img src="slider3.png" class="w-full h-full object-cover aspect-[16/9]" alt="Slide 3">
+            </div>
+        </div>
+
+        <!-- Pagination and Navigation -->
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+
+    <div class="w-full flex justify-center mt-1">
+        <div class="bg-gradient-to-l from-[#33b86c] to-[#1e804a]        text-white font-bold  rounded-3xl shadow-lg  w-full max-w-90">
+            <!-- Three Items in a Single Row -->
+            <div class="grid  grid-cols-1 sm:grid-cols-3 gap-6">
+                <!-- Item 1 - Left Aligned -->
+                <div class="flex items-center justify-start p-2 rounded-2xl ">
+                <img src="{{env('APP_MEDIA').'new_morevoucher/static_icon1.png'}}"" alt="Deal 1" class="w-16 h-16 rounded-full border-2 border-white">
+                    <p class="ml-4 font-bold">Special Offer Discounts</p>
+                </div>
+                <!-- Item 2 - Centered -->
+                <div class="flex items-center justify-center p-2 rounded-2xl ">
+                    <img src="{{env('APP_MEDIA').'new_morevoucher/static_icon2.png'}}"" alt="Deal 2" class="w-16 h-16 rounded-full border-2 border-white">
+                    <p class="ml-4 font-bold">Limited Time Offers </p>
+                </div>
+                <!-- Item 3 - Right Aligned -->
+                <div class="flex items-center justify-end p-2 rounded-2xl ">
+                    <img src="{{env('APP_MEDIA').'new_morevoucher/static_icon3.png'}}"" alt="Deal 3" class="w-16 h-16 rounded-full border-2 border-white">
+                    <p class="ml-4  font-bold">Exclusive Deals & Coupons</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="container mx-auto py-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            
+            <!-- Coupon Card -->
+            <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center text-center">
+                <!-- Logo -->
+                
+            <div class="w-24 h-24 bg-gray-200 flex items-center justify-center rounded-md mb-4">
+                <img src="storelogo.png" alt="Store Logo" class="max-w-[80%] max-h-[80%] object-contain">
+            </div>
+                <!-- Coupon Title -->
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Buy Two Pairs (or more) of Presciption Glasses or Sunglasses and Get 15% Off</h2>
+                
+                <!-- Get Code Button -->
+                <button class="bg-[#33b86c] text-white text-lg font-bold px-6 py-3 rounded-full hover:bg-green-700">
+                    Get Code
+                </button>
+            </div>
+    
+            <!-- Repeat Coupon Cards -->
+            <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center text-center">
+                <div class="w-24 h-24 bg-gray-200 flex items-center justify-center rounded-md mb-4">
+                    <img src="storelogo.png" alt="Store Logo" class="max-w-[80%] max-h-[80%] object-contain">
+                </div>
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">10% Off Cruise Bookings At Fred Olsen Cruise</h2>
+                <button class="bg-[#33b86c] text-white text-lg font-bold px-6 py-3 rounded-full hover:bg-green-700">
+                    Get Code
+                </button>
+            </div>
+    
+            <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center text-center">
+                <div class="w-24 h-24 bg-gray-200 flex items-center justify-center rounded-md mb-4">
+                    <img src="storelogo.png" alt="Store Logo" class="max-w-[80%] max-h-[80%] object-contain">
+                </div>
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">14% Discount For New Customer</h2>
+                <button class="bg-[#33b86c] text-white text-lg font-bold px-6 py-3 rounded-full hover:bg-green-700">
+                    Get Code
+                </button>
+            </div>
+    
+            <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center text-center">
+                <div class="w-24 h-24 bg-gray-200 flex items-center justify-center rounded-md mb-4">
+                    <img src="storelogo.png" alt="Store Logo" class="max-w-[80%] max-h-[80%] object-contain">
+                </div>
+                <h2 class="text-xl font-semibold text-gray-800 mb-4">Mankind Discount Code: 22% off Your Orders</h2>
+                <button class="bg-[#33b86c] text-white text-lg font-bold px-6 py-3 rounded-full hover:bg-green-700">
+                    Get Code
+                </button>
+            </div>
+    
+        </div>
+    </section>
+    
+
+
+    <section class="container mx-auto py-10">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-semibold text-gray-800">Exclusive Coupons & Deals</h1>
+            <p class="text-lg text-gray-600 mt-2">Save big with these limited-time offers!</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            
+            <!-- Coupon Card -->
+            <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center text-center h-[280px]">
+                
+                <!-- Store Logo Box -->
+                <div class="w-24 h-24 bg-gray-200 flex items-center justify-center rounded-md mb-4">
+                    <img src="storelogo.png" alt="Store Logo" class="max-w-[80%] max-h-[80%] object-contain">
+                </div>
+    
+                <!-- Coupon Title (Fixed Height) -->
+                <h2 class="text-md font-semibold text-gray-800 h-12 flex items-center justify-center">
+                    Buy Two Pairs (or more) of Presciption Glasses or Sunglasses and Get 15% Off
+                </h2>
+                
+                <!-- Get Code Button (Aligned) -->
+                <button class="bg-[#33b86c] text-white text-lg font-bold px-6 py-3 rounded-full hover:bg-green-700 mt-auto">
+                    Get Code
+                </button>
+            </div>
+    
+            <!-- Repeat Coupon Cards -->
+            <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center text-center h-[280px]">
+                <div class="w-24 h-24 bg-gray-200 flex items-center justify-center rounded-md mb-4">
+                    <img src="storelogo.png" alt="Store Logo" class="max-w-[80%] max-h-[80%] object-contain">
+                </div>
+                <h2 class="text-md font-semibold text-gray-800 h-12 flex items-center justify-center">
+                    Buy 1 Get 1 Free
+                </h2>
+                <button class="bg-[#33b86c] text-white text-lg font-bold px-6 py-3 rounded-full hover:bg-green-700 mt-auto">
+                    Get Code
+                </button>
+            </div>
+    
+
+            <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center text-center h-[280px]">
+                
+                <!-- Store Logo Box -->
+                <div class="w-24 h-24 bg-gray-200 flex items-center justify-center rounded-md mb-4">
+                    <img src="storelogo.png" alt="Store Logo" class="max-w-[80%] max-h-[80%] object-contain">
+                </div>
+    
+                <!-- Coupon Title (Fixed Height) -->
+                <h2 class="text-md font-semibold text-gray-800 h-12 flex items-center justify-center">
+                    Buy Two Pairs (or more) of Presciption Glasses or Sunglasses and Get 15% Off
+                </h2>
+                
+                <!-- Get Code Button (Aligned) -->
+                <button class="bg-[#33b86c] text-white text-lg font-bold px-6 py-3 rounded-full hover:bg-green-700 mt-auto">
+                    Get Code
+                </button>
+            </div>
+
+
+            <div class="bg-white shadow-lg rounded-2xl p-6 flex flex-col items-center text-center h-[280px]">
+                
+                <!-- Store Logo Box -->
+                <div class="w-24 h-24 bg-gray-200 flex items-center justify-center rounded-md mb-4">
+                    <img src="storelogo.png" alt="Store Logo" class="max-w-[80%] max-h-[80%] object-contain">
+                </div>
+    
+                <!-- Coupon Title (Fixed Height) -->
+                <h2 class="text-md font-semibold text-gray-800 h-12 flex items-center justify-center">
+                    Buy Two Pairs (or more) of Presciption Glasses or Sunglasses and Get 15% Off
+                </h2>
+                
+                <!-- Get Code Button (Aligned) -->
+                <button class="bg-blue-500 text-white text-lg font-bold px-6 py-3 rounded-full hover:bg-green-700 mt-auto">
+                    Get Deal
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <section class="container mx-auto py-10 bg-gray-100 p-4">
+        <!-- Popular Brands Section Heading -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-semibold text-gray-800">Popular Brands</h1>
+            <p class="text-lg text-gray-600 mt-2">Browse through top brands offering amazing deals!</p>
+        </div>
+    
+        <!-- Grid for Store Names -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            
+            <!-- Column 1 -->
+            <div>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Nike</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Adidas</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Puma</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Reebok</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Under Armour</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Converse</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">New Balance</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Asics</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Vans</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Fila</a></li>
+                </ul>
+            </div>
+    
+            <!-- Column 2 -->
+            <div>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Apple</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Samsung</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Sony</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">LG</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Bose</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">JBL</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Beats</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Microsoft</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Dell</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">HP</a></li>
+                </ul>
+            </div>
+    
+            <!-- Column 3 -->
+            <div>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Nike</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Adidas</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Puma</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Reebok</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Under Armour</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Converse</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">New Balance</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Asics</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Vans</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Fila</a></li>
+                </ul>
+            </div>
+    
+            <!-- Column 4 -->
+            <div>
+                <ul class="space-y-3">
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Nike</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Adidas</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Puma</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Reebok</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Under Armour</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Converse</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">New Balance</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Asics</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Vans</a></li>
+                    <li><a href="#" class="text-lg text-[#33b86c] hover:underline">Fila</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+
+
+    <section class="container mx-auto py-10 bg-gray-100 p-8">
+        <!-- Popular Brands Section Heading -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-semibold text-gray-800">Popular Brands</h1>
+            <p class="text-lg text-gray-600 mt-2">Browse through top brands offering amazing deals!</p>
+        </div>
+    
+        <!-- Grid for Store Names -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            
+            <div>
+                <ul class="space-y-4">
+                    <!-- JBL -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="JBL Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">JBL</a>
+                    </li>
+                    <!-- Beats -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="Beats Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">Beats</a>
+                    </li>
+                    <!-- Microsoft -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="Microsoft Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">Microsoft</a>
+                    </li>
+                    <!-- Dell -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="Dell Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">Dell</a>
+                    </li>
+                    <!-- HP -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="HP Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">HP</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <ul class="space-y-4">
+                    <!-- JBL -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="JBL Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">JBL</a>
+                    </li>
+                    <!-- Beats -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="Beats Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">Beats</a>
+                    </li>
+                    <!-- Microsoft -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="Microsoft Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">Microsoft</a>
+                    </li>
+                    <!-- Dell -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="Dell Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">Dell</a>
+                    </li>
+                    <!-- HP -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="HP Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">HP</a>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <ul class="space-y-4">
+                    <!-- JBL -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="JBL Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">JBL</a>
+                    </li>
+                    <!-- Beats -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="Beats Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">Beats</a>
+                    </li>
+                    <!-- Microsoft -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="Microsoft Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">Microsoft</a>
+                    </li>
+                    <!-- Dell -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="Dell Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">Dell</a>
+                    </li>
+                    <!-- HP -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="HP Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">HP</a>
+                    </li>
+                </ul>
+            </div>
+    
+            <!-- Column 4 -->
+            <div>
+                <ul class="space-y-4">
+                    <!-- JBL -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="JBL Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">JBL</a>
+                    </li>
+                    <!-- Beats -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="Beats Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">Beats</a>
+                    </li>
+                    <!-- Microsoft -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="Microsoft Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">Microsoft</a>
+                    </li>
+                    <!-- Dell -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="Dell Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">Dell</a>
+                    </li>
+                    <!-- HP -->
+                    <li class="flex items-center space-x-3">
+                        <img src="storelogo.png" alt="HP Logo" class="w-12 h-12 object-contain">
+                        <a href="#" class="text-lg text-[#33b86c] hover:underline">HP</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+
+
+
+
+    <section class="container mx-auto py-10">
+        <!-- Savings Tips Blog Posts Section Heading -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-semibold text-gray-800">Savings Tips Blog Posts</h1>
+            <p class="text-lg text-gray-600 mt-2">Explore expert tips and advice on how to save money and make the most of your deals!</p>
+        </div>
+    
+        <!-- Grid for Blog Posts -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            
+            <!-- Blog Post 1 -->
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+                <img src="https://via.placeholder.com/400x250" alt="Savings Tip 1" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-800">5 Easy Ways to Save Money Every Month</h3>
+                </div>
+            </div>
+    
+            <!-- Blog Post 2 -->
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+                <img src="https://via.placeholder.com/400x250" alt="Savings Tip 2" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-800">Top Tips for Smart Shopping and Great Deals</h3>
+                </div>
+            </div>
+    
+            <!-- Blog Post 3 -->
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+                <img src="https://via.placeholder.com/400x250" alt="Savings Tip 3" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-800">How to Budget and Track Your Savings Effectively</h3>
+                </div>
+            </div>
+    
+            <!-- Blog Post 4 -->
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+                <img src="https://via.placeholder.com/400x250" alt="Savings Tip 4" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-800">Maximizing Coupons and Discounts for Big Savings</h3>
+                </div>
+            </div>
+    
+            <!-- Blog Post 5 -->
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+                <img src="https://via.placeholder.com/400x250" alt="Savings Tip 5" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-800">Simple Strategies to Save on Everyday Purchases</h3>
+                </div>
+            </div>
+    
+            <!-- Blog Post 6 -->
+            <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+                <img src="https://via.placeholder.com/400x250" alt="Savings Tip 6" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-gray-800">Saving Money on Subscriptions You Don't Need</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="container mx-auto py-10">
+        <!-- Popular Categories Section Heading -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-semibold text-gray-800">Popular Categories</h1>
+            <p class="text-lg text-gray-600 mt-2">Explore the most popular categories to find the best deals and offers!</p>
+        </div>
+    
+        <!-- Categories Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">
+            
+            <!-- Category 1 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:bg-[#33b86c] hover:text-white transition duration-300">
+                <img src="https://via.placeholder.com/50" alt="Category Icon" class="mx-auto mb-4 w-12 h-12 object-contain">
+                <h3 class="text-lg font-semibold">Category 1</h3>
+            </div>
+    
+            <!-- Category 2 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:bg-[#33b86c] hover:text-white transition duration-300">
+                <img src="https://via.placeholder.com/50" alt="Category Icon" class="mx-auto mb-4 w-12 h-12 object-contain">
+                <h3 class="text-lg font-semibold">Category 2</h3>
+            </div>
+    
+            <!-- Category 3 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:bg-[#33b86c] hover:text-white transition duration-300">
+                <img src="https://via.placeholder.com/50" alt="Category Icon" class="mx-auto mb-4 w-12 h-12 object-contain">
+                <h3 class="text-lg font-semibold">Category 3</h3>
+            </div>
+    
+            <!-- Category 4 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:bg-[#33b86c] hover:text-white transition duration-300">
+                <img src="https://via.placeholder.com/50" alt="Category Icon" class="mx-auto mb-4 w-12 h-12 object-contain">
+                <h3 class="text-lg font-semibold">Category 4</h3>
+            </div>
+    
+            <!-- Category 5 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:bg-[#33b86c] hover:text-white transition duration-300">
+                <img src="https://via.placeholder.com/50" alt="Category Icon" class="mx-auto mb-4 w-12 h-12 object-contain">
+                <h3 class="text-lg font-semibold">Category 5</h3>
+            </div>
+    
+            <!-- Category 6 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:bg-[#33b86c] hover:text-white transition duration-300">
+                <img src="https://via.placeholder.com/50" alt="Category Icon" class="mx-auto mb-4 w-12 h-12 object-contain">
+                <h3 class="text-lg font-semibold">Category 6</h3>
+            </div>
+    
+            <!-- Category 7 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:bg-[#33b86c] hover:text-white transition duration-300">
+                <img src="https://via.placeholder.com/50" alt="Category Icon" class="mx-auto mb-4 w-12 h-12 object-contain">
+                <h3 class="text-lg font-semibold">Category 7</h3>
+            </div>
+    
+            <!-- Category 8 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:bg-[#33b86c] hover:text-white transition duration-300">
+                <img src="https://via.placeholder.com/50" alt="Category Icon" class="mx-auto mb-4 w-12 h-12 object-contain">
+                <h3 class="text-lg font-semibold">Category 8</h3>
+            </div>
+    
+            <!-- Category 9 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:bg-[#33b86c] hover:text-white transition duration-300">
+                <img src="https://via.placeholder.com/50" alt="Category Icon" class="mx-auto mb-4 w-12 h-12 object-contain">
+                <h3 class="text-lg font-semibold">Category 9</h3>
+            </div>
+    
+            <!-- Category 10 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:bg-[#33b86c] hover:text-white transition duration-300">
+                <img src="https://via.placeholder.com/50" alt="Category Icon" class="mx-auto mb-4 w-12 h-12 object-contain">
+                <h3 class="text-lg font-semibold">Category 10</h3>
+            </div>
+    
+            <!-- Category 11 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:bg-[#33b86c] hover:text-white transition duration-300">
+                <img src="https://via.placeholder.com/50" alt="Category Icon" class="mx-auto mb-4 w-12 h-12 object-contain">
+                <h3 class="text-lg font-semibold">Category 11</h3>
+            </div>
+    
+            <!-- Category 12 -->
+            <div class="bg-white p-6 rounded-lg shadow-lg text-center hover:bg-[#33b86c] hover:text-white transition duration-300">
+                <img src="https://via.placeholder.com/50" alt="Category Icon" class="mx-auto mb-4 w-12 h-12 object-contain">
+                <h3 class="text-lg font-semibold">Category 12</h3>
+            </div>
+    
+        </div>
+    </section>
+    
+
+
+
+
+    <footer class="bg-[#383838] text-white py-8">
+        <div class="container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            
+            <!-- Trending Stores Column -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-[#33b86c]">Trending Stores</h3>
+                <ul>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 1</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 2</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 3</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 4</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Store 5</a></li>
+                </ul>
+            </div>
+    
+            <!-- General Pages Column -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-[#33b86c]">General Pages</h3>
+                <ul>
+                    <li><a href="#" class="hover:text-[#33b86c]">About Us</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">FAQ</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Contact</a></li>
+                </ul>
+            </div>
+    
+            <!-- Social Column -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-[#33b86c]">Social</h3>
+                <ul>
+                    <li><a href="#" class="hover:text-[#33b86c]">Facebook</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Twitter</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">Instagram</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">LinkedIn</a></li>
+                    <li><a href="#" class="hover:text-[#33b86c]">YouTube</a></li>
+                </ul>
+            </div>
+    
+            <!-- Fourth Column (Contact Us, or About Us) -->
+            <div>
+                <h3 class="text-xl font-semibold mb-4 text-[#33b86c]">Contact Us</h3>
+                <p class="mb-2">1234 Street Name</p>
+                <p class="mb-2">City, Country</p>
+                <p class="mb-2">Phone: (123) 456-7890</p>
+                <p class="mb-2">Email: info@example.com</p>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <!-- Swiper.js Script -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper('.swiper-container', {
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+        });
+    </script>
+      <!-- Tailwind and JavaScript for the Sliding Menu Toggle -->
+      <script>
+        // Get the hamburger icon and the dropdown menu
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+    const dropdownMenu = document.getElementById('dropdown-menu');
+    
+    // Toggle the visibility of the dropdown menu on hamburger icon click
+    hamburgerIcon.addEventListener('click', (event) => {
+        event.stopPropagation(); // Prevent the click from propagating to the document
+        dropdownMenu.classList.toggle('hidden');
+        dropdownMenu.classList.toggle('-translate-y-full');  // Slide the menu down
+    });
+
+    // Close the menu when clicking outside of the dropdown or hamburger icon
+    document.addEventListener('click', (event) => {
+        if (!hamburgerIcon.contains(event.target) && !dropdownMenu.contains(event.target)) {
+            dropdownMenu.classList.add('hidden');
+            dropdownMenu.classList.add('-translate-y-full');  // Slide the menu up when clicked outside
+        }
+    });
+    </script>
+    
+    
+    <!-- Tailwind and JavaScript for the Sliding Menu Toggle -->
+ 
+</body>
+</html>
